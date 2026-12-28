@@ -75,18 +75,11 @@ const portrait = '(orientation: portrait)';
   video.lancee {
     opacity: 1;
   }
-  /* Assombrit seulement les bords qui portent le logo et les dates. */
+  /* Assombrit seulement le haut, derrière le logo blanc. */
   .fond::after {
     content: '';
     position: absolute;
     inset: 0;
-    background: linear-gradient(to top, rgb(11 10 20 / 0.72), rgb(11 10 20 / 0) 55%);
-  }
-  @media (orientation: portrait) {
-    .fond::after {
-      background:
-        linear-gradient(to top, rgb(11 10 20 / 0.72), rgb(11 10 20 / 0) 42%),
-        linear-gradient(to bottom, rgb(11 10 20 / 0.5), rgb(11 10 20 / 0) 32%);
-    }
+    background: linear-gradient(to bottom, rgb(11 10 20 / 0.45), rgb(11 10 20 / 0) 45%);
   }
 </style>

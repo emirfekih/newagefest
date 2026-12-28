@@ -10,7 +10,7 @@ npm run build    # site final dans dist/
 
 - `src/pages/index.astro` : la page d'accueil
 - `src/components/VideoFond.astro` : la vidéo plein écran et sa lecture automatique
-- `src/components/Dates.astro` : les dates, en Aileron Bold
+- `src/components/CarteDates.astro` : la carte des dates, que le visiteur peut déplacer
 - `public/medias/` : vidéos, images d'attente et logo
 - `src/lib/chemin.ts` : adresse des vidéos (`DOSSIER_VIDEOS`), à changer pour les héberger ailleurs
 

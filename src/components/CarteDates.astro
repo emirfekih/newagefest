@@ -1,0 +1,113 @@
+---
+import { chemin } from '../lib/chemin';
+---
+
+<button class="carte" type="button" aria-describedby="carte-aide">
+  <img
+    src={chemin('medias/dates-papier.webp')}
+    alt="4 - 9 June 2027"
+    width="886"
+    height="580"
+    draggable="false"
+  />
+</button>
+<span id="carte-aide" hidden>Drag the card, or use the arrow keys, to move it.</span>
+
+<script>
+  const carte = document.querySelector<HTMLButtonElement>('.carte')!;
+  let x = 0;
+  let y = 0;
+  let prise: { id: number; dx: number; dy: number } | null = null;
+
+  // Décalage par rapport à la position de départ, sans jamais sortir de l'écran.
+  const placer = (nx: number, ny: number) => {
+    const parent = carte.offsetParent as HTMLElement;
+    const maxX = Math.max(0, (parent.clientWidth - carte.offsetWidth) / 2);
+    const haut = carte.offsetTop - carte.offsetHeight / 2;
+    const bas = parent.clientHeight - carte.offsetTop - carte.offsetHeight / 2;
+    x = Math.min(maxX, Math.max(-maxX, nx));
+    y = Math.min(Math.max(0, bas), Math.max(Math.min(0, -haut), ny));
+    carte.style.setProperty('--x', `${x}px`);
+    carte.style.setProperty('--y', `${y}px`);
+  };
+
+  carte.addEventListener('pointerdown', (e) => {
+    if (prise || e.button !== 0) return;
+    prise = { id: e.pointerId, dx: e.clientX - x, dy: e.clientY - y };
+    carte.setPointerCapture(e.pointerId);
+    carte.classList.add('tenue');
+  });
+  carte.addEventListener('pointermove', (e) => {
+    if (prise?.id === e.pointerId) placer(e.clientX - prise.dx, e.clientY - prise.dy);
+  });
+  const lacher = (e: PointerEvent) => {
+    if (prise?.id !== e.pointerId) return;
+    prise = null;
+    carte.classList.remove('tenue');
+  };
+  carte.addEventListener('pointerup', lacher);
+  carte.addEventListener('pointercancel', lacher);
+  carte.addEventListener('lostpointercapture', lacher);
+
+  const fleches: Record<string, [number, number]> = {
+    ArrowLeft: [-1, 0],
+    ArrowRight: [1, 0],
+    ArrowUp: [0, -1],
+    ArrowDown: [0, 1],
+  };
+  carte.addEventListener('keydown', (e) => {
+    const sens = fleches[e.key];
+    if (!sens) return;
+    e.preventDefault();
+    const pas = e.shiftKey ? 80 : 20;
+    placer(x + sens[0] * pas, y + sens[1] * pas);
+  });
+
+  addEventListener('resize', () => placer(x, y));
+</script>
+
+<style>
+  .carte {
+    position: absolute;
+    z-index: 1;
+    top: 52.5%;
+    left: 50%;
+    width: var(--largeur-carte);
+    padding: 0;
+    border: 0;
+    background: none;
+    transform: translate(calc(-50% + var(--x, 0px)), calc(-50% + var(--y, 0px))) rotate(4deg);
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .carte img {
+    display: block;
+    width: 100%;
+    height: auto;
+    pointer-events: none;
+    transition:
+      scale 0.18s ease-out,
+      filter 0.18s ease-out;
+  }
+  /* Le papier se soulève tant qu'on le tient. */
+  .carte.tenue {
+    cursor: grabbing;
+  }
+  .carte.tenue img {
+    scale: 1.03;
+    filter: drop-shadow(0 14px 18px rgb(0 0 0 / 0.45));
+  }
+  .carte:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 6px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .carte img {
+      transition: none;
+    }
+  }
+</style>

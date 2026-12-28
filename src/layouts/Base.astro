@@ -1,7 +1,5 @@
 ---
 import { chemin } from '../lib/chemin';
-import '@fontsource/aileron/latin-700.css';
-import police from '@fontsource/aileron/files/aileron-latin-700-normal.woff2?url';
 
 interface Props {
   title: string;
@@ -19,7 +17,6 @@ const { title, description } = Astro.props;
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="icon" type="image/png" href={chemin('favicon.png')} />
-    <link rel="preload" href={police} as="font" type="font/woff2" crossorigin />
     <slot name="head" />
   </head>
   <body>
@@ -31,7 +28,6 @@ const { title, description } = Astro.props;
   :root {
     --nuit: #0b0a14;
     --blanc: #fff;
-    --marge: clamp(20px, 3.4vw, 64px);
   }
   *,
   *::before,
@@ -46,8 +42,6 @@ const { title, description } = Astro.props;
     color: var(--blanc);
   }
   body {
-    font-family: 'Aileron', 'Helvetica Neue', Arial, sans-serif;
-    font-weight: 700;
-    -webkit-font-smoothing: antialiased;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
   }
 </style>

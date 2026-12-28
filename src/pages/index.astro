@@ -1,7 +1,7 @@
 ---
 import { chemin } from '../lib/chemin';
 import Base from '../layouts/Base.astro';
-import Dates from '../components/Dates.astro';
+import CarteDates from '../components/CarteDates.astro';
 import VideoFond from '../components/VideoFond.astro';
 ---
 
@@ -11,25 +11,24 @@ import VideoFond from '../components/VideoFond.astro';
     <h1>
       <img src={chemin('medias/logo-blanc.webp')} alt="New Age Festival" width="1600" height="499" />
     </h1>
-    <Dates />
+    <CarteDates />
   </main>
 </Base>
 
 <style>
   main {
-    --taille-dates: clamp(20px, min(3.3vw, 7vh), 84px);
+    --largeur-carte: min(29vw, 64vh);
     position: relative;
-    min-height: 100vh;
-    min-height: 100svh;
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-end;
-    gap: var(--marge);
-    padding: max(var(--marge), env(safe-area-inset-top)) max(var(--marge), env(safe-area-inset-right))
-      max(var(--marge), env(safe-area-inset-bottom)) max(var(--marge), env(safe-area-inset-left));
+    height: 100vh;
+    height: 100svh;
+    overflow: hidden;
   }
   h1 {
-    width: min(50vw, 105vh);
+    position: absolute;
+    top: max(9.8%, env(safe-area-inset-top));
+    left: 50%;
+    width: min(22.5vw, 50vh);
+    transform: translateX(-50%);
     line-height: 0;
   }
   h1 img {
@@ -39,12 +38,10 @@ import VideoFond from '../components/VideoFond.astro';
 
   @media (orientation: portrait) {
     main {
-      --taille-dates: clamp(32px, 11vw, 96px);
-      flex-direction: column;
-      align-items: flex-start;
+      --largeur-carte: min(70vw, 560px);
     }
     h1 {
-      width: 100%;
+      width: min(62vw, 480px);
     }
   }
 </style>
