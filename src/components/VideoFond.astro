@@ -1,5 +1,5 @@
 ---
-import { chemin } from '../lib/chemin';
+import { chemin, DOSSIER_VIDEOS } from '../lib/chemin';
 const portrait = '(orientation: portrait)';
 ---
 
@@ -9,8 +9,8 @@ const portrait = '(orientation: portrait)';
     <img src={chemin('medias/attente-ordinateur.jpg')} alt="" fetchpriority="high" />
   </picture>
   <video autoplay muted loop playsinline disablepictureinpicture disableremoteplayback tabindex="-1">
-    <source media={portrait} src={chemin('medias/video-telephone.mp4')} type="video/mp4" />
-    <source src={chemin('medias/video-ordinateur.mp4')} type="video/mp4" />
+    <source media={portrait} src={`${DOSSIER_VIDEOS}/video-telephone.mp4`} type="video/mp4" />
+    <source src={`${DOSSIER_VIDEOS}/video-ordinateur.mp4`} type="video/mp4" />
   </video>
 </div>
 

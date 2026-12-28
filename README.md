@@ -12,6 +12,7 @@ npm run build    # site final dans dist/
 - `src/components/VideoFond.astro` : la vidéo plein écran et sa lecture automatique
 - `src/components/Dates.astro` : les dates, en Aileron Bold
 - `public/medias/` : vidéos, images d'attente et logo
+- `src/lib/chemin.ts` : adresse des vidéos (`DOSSIER_VIDEOS`), à changer pour les héberger ailleurs
 
 La vidéo est muette, ce qui permet son lancement automatique dans Chrome et Safari.
 Si le navigateur la bloque, l'image d'attente reste affichée et la lecture démarre
