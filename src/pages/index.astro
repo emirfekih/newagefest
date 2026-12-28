@@ -1,0 +1,49 @@
+---
+import Base from '../layouts/Base.astro';
+import Dates from '../components/Dates.astro';
+import VideoFond from '../components/VideoFond.astro';
+---
+
+<Base title="New Age Festival, 4 - 9 June 2027" description="New Age Festival, 4 - 9 June 2027.">
+  <VideoFond />
+  <main>
+    <h1>
+      <img src="/medias/logo-blanc.webp" alt="New Age Festival" width="1600" height="499" />
+    </h1>
+    <Dates />
+  </main>
+</Base>
+
+<style>
+  main {
+    --taille-dates: clamp(20px, min(3.3vw, 7vh), 84px);
+    position: relative;
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: var(--marge);
+    padding: max(var(--marge), env(safe-area-inset-top)) max(var(--marge), env(safe-area-inset-right))
+      max(var(--marge), env(safe-area-inset-bottom)) max(var(--marge), env(safe-area-inset-left));
+  }
+  h1 {
+    width: min(50vw, 105vh);
+    line-height: 0;
+  }
+  h1 img {
+    width: 100%;
+    height: auto;
+  }
+
+  @media (orientation: portrait) {
+    main {
+      --taille-dates: clamp(32px, 11vw, 96px);
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    h1 {
+      width: 100%;
+    }
+  }
+</style>

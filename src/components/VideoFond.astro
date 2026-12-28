@@ -1,0 +1,91 @@
+---
+const portrait = '(orientation: portrait)';
+---
+
+<div class="fond" aria-hidden="true">
+  <picture>
+    <source media={portrait} srcset="/medias/attente-telephone.jpg" />
+    <img src="/medias/attente-ordinateur.jpg" alt="" fetchpriority="high" />
+  </picture>
+  <video autoplay muted loop playsinline disablepictureinpicture disableremoteplayback tabindex="-1">
+    <source media={portrait} src="/medias/video-telephone.mp4" type="video/mp4" />
+    <source src="/medias/video-ordinateur.mp4" type="video/mp4" />
+  </video>
+</div>
+
+<script>
+  const video = document.querySelector<HTMLVideoElement>('.fond video')!;
+  const animationsReduites = matchMedia('(prefers-reduced-motion: reduce)');
+  const portrait = matchMedia('(orientation: portrait)');
+
+  const lire = () => {
+    if (animationsReduites.matches) {
+      video.autoplay = false;
+      video.pause();
+      return;
+    }
+    video.muted = true;
+    // Refus possible (économie d'énergie) : l'image d'attente reste visible.
+    video.play().catch(() => {});
+  };
+
+  // La vidéo ne recouvre l'image d'attente qu'une fois réellement lancée.
+  const montrer = () => video.classList.add('lancee');
+  video.addEventListener('playing', montrer);
+  if (!video.paused && video.readyState > 2) montrer();
+
+  // Après un refus, un geste du visiteur autorise la lecture.
+  for (const geste of ['touchend', 'click', 'keydown']) {
+    addEventListener(geste, () => video.paused && lire(), { passive: true });
+  }
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden && video.paused) lire();
+  });
+
+  // Le navigateur ne rechoisit pas la source seul quand le téléphone pivote.
+  portrait.addEventListener('change', () => {
+    video.classList.remove('lancee');
+    video.load();
+    lire();
+  });
+  animationsReduites.addEventListener('change', lire);
+
+  lire();
+</script>
+
+<style>
+  .fond {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+  }
+  img,
+  video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  video {
+    opacity: 0;
+    pointer-events: none;
+  }
+  video.lancee {
+    opacity: 1;
+  }
+  /* Assombrit seulement les bords qui portent le logo et les dates. */
+  .fond::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgb(11 10 20 / 0.72), rgb(11 10 20 / 0) 55%);
+  }
+  @media (orientation: portrait) {
+    .fond::after {
+      background:
+        linear-gradient(to top, rgb(11 10 20 / 0.72), rgb(11 10 20 / 0) 42%),
+        linear-gradient(to bottom, rgb(11 10 20 / 0.5), rgb(11 10 20 / 0) 32%);
+    }
+  }
+</style>

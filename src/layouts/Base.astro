@@ -1,0 +1,52 @@
+---
+import '@fontsource/aileron/latin-700.css';
+import police from '@fontsource/aileron/files/aileron-latin-700-normal.woff2?url';
+
+interface Props {
+  title: string;
+  description: string;
+}
+const { title, description } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0b0a14" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="preload" href={police} as="font" type="font/woff2" crossorigin />
+    <slot name="head" />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>
+
+<style is:global>
+  :root {
+    --nuit: #0b0a14;
+    --blanc: #fff;
+    --marge: clamp(20px, 3.4vw, 64px);
+  }
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+    margin: 0;
+  }
+  html,
+  body {
+    height: 100%;
+    background: var(--nuit);
+    color: var(--blanc);
+  }
+  body {
+    font-family: 'Aileron', 'Helvetica Neue', Arial, sans-serif;
+    font-weight: 700;
+    -webkit-font-smoothing: antialiased;
+  }
+</style>
