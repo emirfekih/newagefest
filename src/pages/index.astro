@@ -1,4 +1,5 @@
 ---
+import { chemin } from '../lib/chemin';
 import Base from '../layouts/Base.astro';
 import Dates from '../components/Dates.astro';
 import VideoFond from '../components/VideoFond.astro';
@@ -8,7 +9,7 @@ import VideoFond from '../components/VideoFond.astro';
   <VideoFond />
   <main>
     <h1>
-      <img src="/medias/logo-blanc.webp" alt="New Age Festival" width="1600" height="499" />
+      <img src={chemin('medias/logo-blanc.webp')} alt="New Age Festival" width="1600" height="499" />
     </h1>
     <Dates />
   </main>

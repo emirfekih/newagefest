@@ -4,7 +4,7 @@ Site vitrine du festival, construit avec [Astro](https://astro.build).
 
 ```sh
 npm install
-npm run dev      # site local sur http://localhost:4321
+npm run dev      # site local sur http://localhost:4321/newagefest
 npm run build    # site final dans dist/
 ```
 
@@ -17,3 +17,13 @@ La vidéo est muette, ce qui permet son lancement automatique dans Chrome et Saf
 Si le navigateur la bloque, l'image d'attente reste affichée et la lecture démarre
 au premier contact avec la page. Elle ne se lance pas chez les visiteurs qui ont
 demandé à leur appareil de réduire les animations.
+
+## Mise en ligne
+
+Chaque envoi sur `main` publie le site sur GitHub Pages (`.github/workflows/publier.yml`) :
+https://emirfekih.github.io/newagefest/
+
+Pour changer d'adresse, modifier `site` et `base` dans `astro.config.mjs`.
+Un autre hébergeur doit accepter les requêtes partielles (« Range ») sur les vidéos,
+sinon Safari et les iPhone risquent de ne pas les lire. Les fichiers statiques de Cloudflare ne
+semblent pas les gérer sans code supplémentaire.

@@ -1,4 +1,5 @@
 ---
+import { chemin } from '../lib/chemin';
 import '@fontsource/aileron/latin-700.css';
 import police from '@fontsource/aileron/files/aileron-latin-700-normal.woff2?url';
 
@@ -17,7 +18,7 @@ const { title, description } = Astro.props;
     <meta name="theme-color" content="#0b0a14" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="icon" type="image/png" href={chemin('favicon.png')} />
     <link rel="preload" href={police} as="font" type="font/woff2" crossorigin />
     <slot name="head" />
   </head>

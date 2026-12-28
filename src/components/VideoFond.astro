@@ -1,15 +1,16 @@
 ---
+import { chemin } from '../lib/chemin';
 const portrait = '(orientation: portrait)';
 ---
 
 <div class="fond" aria-hidden="true">
   <picture>
-    <source media={portrait} srcset="/medias/attente-telephone.jpg" />
-    <img src="/medias/attente-ordinateur.jpg" alt="" fetchpriority="high" />
+    <source media={portrait} srcset={chemin('medias/attente-telephone.jpg')} />
+    <img src={chemin('medias/attente-ordinateur.jpg')} alt="" fetchpriority="high" />
   </picture>
   <video autoplay muted loop playsinline disablepictureinpicture disableremoteplayback tabindex="-1">
-    <source media={portrait} src="/medias/video-telephone.mp4" type="video/mp4" />
-    <source src="/medias/video-ordinateur.mp4" type="video/mp4" />
+    <source media={portrait} src={chemin('medias/video-telephone.mp4')} type="video/mp4" />
+    <source src={chemin('medias/video-ordinateur.mp4')} type="video/mp4" />
   </video>
 </div>
 
