@@ -4,8 +4,8 @@ import Base from '../layouts/Base.astro';
 import CarteDates from '../components/CarteDates.astro';
 import VideoFond from '../components/VideoFond.astro';
 
-// Détails lus par Google, invisibles sur la page. Ajouter la ville
-// (`addressLocality`) et le nom du lieu dès qu'ils sont annoncés.
+// Détails lus par Google, invisibles sur la page. Ajouter le nom du lieu
+// (`location.name`) et l'adresse dès qu'ils sont annoncés.
 const evenement = {
   '@context': 'https://schema.org',
   '@type': 'Festival',
@@ -15,14 +15,18 @@ const evenement = {
   eventStatus: 'https://schema.org/EventScheduled',
   location: {
     '@type': 'Place',
-    address: { '@type': 'PostalAddress', addressCountry: 'TN' },
+    address: { '@type': 'PostalAddress', addressLocality: 'Tabarka', addressCountry: 'TN' },
   },
   url: new URL(chemin(''), Astro.site).href,
   image: new URL(chemin('medias/partage.jpg'), Astro.site).href,
 };
 ---
 
-<Base title="New Age Festival, 4 - 9 June 2027" description="New Age Festival, 4 - 9 June 2027.">
+<Base
+  title="New Age Festival — 4–9 June 2027"
+  description="New Age Festival — 4–9 June 2027. Tabarka, Tunisia."
+  resume="Tabarka, Tunisia."
+>
   <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(evenement)} />
   <VideoFond />
   <main>
