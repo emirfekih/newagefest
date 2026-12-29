@@ -1,6 +1,7 @@
 ---
 import { chemin, DOSSIER_VIDEOS } from '../lib/chemin';
 const portrait = '(orientation: portrait)';
+const telephonePaysage = '(orientation: landscape) and (max-height: 500px)';
 ---
 
 <div class="fond" aria-hidden="true">
@@ -8,20 +9,32 @@ const portrait = '(orientation: portrait)';
     <source media={portrait} srcset={chemin('medias/attente-telephone.jpg')} />
     <img src={chemin('medias/attente-ordinateur.jpg')} alt="" fetchpriority="high" />
   </picture>
-  <video autoplay muted loop playsinline disablepictureinpicture disableremoteplayback tabindex="-1">
+  <!-- Pas d'attribut autoplay : le script lance la vidéo, sauf si le visiteur a
+       demandé moins d'animations. Dans ce cas, elle n'est pas téléchargée. -->
+  <video muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback tabindex="-1">
     <source media={portrait} src={`${DOSSIER_VIDEOS}/video-telephone.mp4`} type="video/mp4" />
+    <source media={telephonePaysage} src={`${DOSSIER_VIDEOS}/video-telephone-paysage.mp4`} type="video/mp4" />
     <source src={`${DOSSIER_VIDEOS}/video-ordinateur.mp4`} type="video/mp4" />
   </video>
 </div>
+<button class="bouton-video" type="button" aria-label="Play background video" hidden>
+  <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+    <path class="icone-pause" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"></path>
+    <path class="icone-lecture" d="M8 5v14l11-7z"></path>
+  </svg>
+</button>
 
 <script>
   const video = document.querySelector<HTMLVideoElement>('.fond video')!;
+  const bouton = document.querySelector<HTMLButtonElement>('.bouton-video')!;
   const animationsReduites = matchMedia('(prefers-reduced-motion: reduce)');
   const portrait = matchMedia('(orientation: portrait)');
 
+  // Ce que le visiteur a demandé avec le bouton : son choix passe avant tout le reste.
+  let choix: 'lecture' | 'pause' | null = null;
+
   const lire = () => {
-    if (animationsReduites.matches) {
-      video.autoplay = false;
+    if (choix === 'pause' || (animationsReduites.matches && choix !== 'lecture')) {
       video.pause();
       return;
     }
@@ -30,14 +43,30 @@ const portrait = '(orientation: portrait)';
     video.play().catch(() => {});
   };
 
-  // La vidéo ne recouvre l'image d'attente qu'une fois réellement lancée.
-  const montrer = () => video.classList.add('lancee');
-  video.addEventListener('playing', montrer);
-  if (!video.paused && video.readyState > 2) montrer();
+  const actualiserBouton = () => {
+    bouton.classList.toggle('en-lecture', !video.paused);
+    bouton.setAttribute('aria-label', `${video.paused ? 'Play' : 'Pause'} background video`);
+  };
+  video.addEventListener('play', actualiserBouton);
+  video.addEventListener('pause', actualiserBouton);
+  bouton.addEventListener('click', () => {
+    choix = video.paused ? 'lecture' : 'pause';
+    lire();
+  });
+  bouton.hidden = false;
 
-  // Après un refus, un geste du visiteur autorise la lecture.
+  // La vidéo ne recouvre l'image d'attente qu'une fois réellement lancée.
+  video.addEventListener('playing', () => video.classList.add('lancee'));
+
+  // Après un refus, un geste du visiteur autorise la lecture. Le bouton gère les siens.
   for (const geste of ['touchend', 'click', 'keydown']) {
-    addEventListener(geste, () => video.paused && lire(), { passive: true });
+    addEventListener(
+      geste,
+      (e) => {
+        if (video.paused && !bouton.contains(e.target as Node)) lire();
+      },
+      { passive: true },
+    );
   }
   document.addEventListener('visibilitychange', () => {
     if (!document.hidden && video.paused) lire();
@@ -48,6 +77,7 @@ const portrait = '(orientation: portrait)';
     video.classList.remove('lancee');
     video.load();
     lire();
+    actualiserBouton();
   });
   animationsReduites.addEventListener('change', lire);
 
@@ -81,5 +111,31 @@ const portrait = '(orientation: portrait)';
     position: absolute;
     inset: 0;
     background: linear-gradient(to bottom, rgb(11 10 20 / 0.45), rgb(11 10 20 / 0) 45%);
+  }
+  .bouton-video {
+    position: fixed;
+    z-index: 2;
+    right: max(16px, env(safe-area-inset-right));
+    bottom: max(16px, env(safe-area-inset-bottom));
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: rgb(11 10 20 / 0.6);
+    color: #fff;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .bouton-video[hidden],
+  .bouton-video:not(.en-lecture) .icone-pause,
+  .bouton-video.en-lecture .icone-lecture {
+    display: none;
+  }
+  .bouton-video:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 3px;
   }
 </style>

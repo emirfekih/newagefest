@@ -3,9 +3,23 @@ import { chemin } from '../lib/chemin';
 import Base from '../layouts/Base.astro';
 import CarteDates from '../components/CarteDates.astro';
 import VideoFond from '../components/VideoFond.astro';
+
+// Détails lus par Google. Il exige aussi le lieu (`location`) pour afficher
+// l'événement dans ses résultats : à ajouter dès qu'il est annoncé.
+const evenement = {
+  '@context': 'https://schema.org',
+  '@type': 'Festival',
+  name: 'New Age Festival',
+  startDate: '2027-06-04',
+  endDate: '2027-06-09',
+  eventStatus: 'https://schema.org/EventScheduled',
+  url: new URL(chemin(''), Astro.site).href,
+  image: new URL(chemin('medias/partage.jpg'), Astro.site).href,
+};
 ---
 
 <Base title="New Age Festival, 4 - 9 June 2027" description="New Age Festival, 4 - 9 June 2027.">
+  <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(evenement)} />
   <VideoFond />
   <main>
     <h1>

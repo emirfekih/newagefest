@@ -11,13 +11,17 @@ npm run build    # site final dans dist/
 - `src/pages/index.astro` : la page d'accueil
 - `src/components/VideoFond.astro` : la vidéo plein écran et sa lecture automatique
 - `src/components/CarteDates.astro` : la carte des dates, que le visiteur peut déplacer
-- `public/medias/` : vidéos, images d'attente et logo
+- `public/medias/` : vidéos, images d'attente et logo ; `partage.jpg` est l'image affichée quand on partage le lien
 - `src/lib/chemin.ts` : adresse des vidéos (`DOSSIER_VIDEOS`), à changer pour les héberger ailleurs
 
 La vidéo est muette, ce qui permet son lancement automatique dans Chrome et Safari.
 Si le navigateur la bloque, l'image d'attente reste affichée et la lecture démarre
 au premier contact avec la page. Elle ne se lance pas chez les visiteurs qui ont
-demandé à leur appareil de réduire les animations.
+demandé à leur appareil de réduire les animations, et n'est alors pas téléchargée.
+Le bouton en bas à droite met la vidéo en pause ou la relance.
+
+Les téléphones reçoivent une version 720p, verticale (`video-telephone.mp4`) ou
+horizontale (`video-telephone-paysage.mp4`) ; les ordinateurs, `video-ordinateur.mp4`.
 
 ## Mise en ligne
 
