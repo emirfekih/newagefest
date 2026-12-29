@@ -1,0 +1,26 @@
+# Vérifie que chaque demande de modification se construit. Sa fin déclenche
+# publier.yml, qui met l'aperçu en ligne (ou le retire si la demande est fermée).
+name: Vérifier la modification
+
+on:
+  pull_request:
+    types: [opened, reopened, synchronize, closed]
+
+permissions:
+  contents: read
+
+jobs:
+  verifier:
+    runs-on: ubuntu-latest
+    steps:
+      - if: github.event.action == 'closed'
+        run: echo "Demande fermée, son aperçu va être retiré."
+      - if: github.event.action != 'closed'
+        uses: actions/checkout@v7
+      - if: github.event.action != 'closed'
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - if: github.event.action != 'closed'
+        run: npm ci && npm run build
