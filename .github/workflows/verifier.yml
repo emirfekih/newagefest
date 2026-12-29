@@ -1,10 +1,8 @@
-# Vérifie que chaque demande de modification se construit. Sa fin déclenche
-# publier.yml, qui met l'aperçu en ligne (ou le retire si la demande est fermée).
+# Vérifie que chaque demande de modification se construit. Cloudflare se charge
+# de l'aperçu, puis de la publication quand la demande est fusionnée.
 name: Vérifier la modification
 
-on:
-  pull_request:
-    types: [opened, reopened, synchronize, closed]
+on: pull_request
 
 permissions:
   contents: read
@@ -13,19 +11,9 @@ jobs:
   verifier:
     runs-on: ubuntu-latest
     steps:
-      - if: github.event.action == 'closed'
-        run: echo "Demande fermée, son aperçu va être retiré."
-      - if: github.event.action != 'closed'
-        uses: actions/checkout@v7
-      - if: github.event.action != 'closed'
-        uses: actions/setup-node@v7
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
           cache: npm
-      - if: github.event.action != 'closed'
-        run: npm ci && npm run build
-      # La même modification, construite comme sur Cloudflare (rien n'est publié).
-      - if: github.event.action != 'closed'
-        run: npm run build && npx wrangler deploy --dry-run
-        env:
-          WORKERS_CI: '1'
+      - run: npm ci && npm run build && npx wrangler deploy --dry-run
