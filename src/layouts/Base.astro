@@ -4,10 +4,8 @@ import { chemin } from '../lib/chemin';
 interface Props {
   title: string;
   description: string;
-  /** Texte sous le titre quand on partage le lien ; le titre n'y est pas répété. */
-  resume: string;
 }
-const { title, description, resume } = Astro.props;
+const { title, description } = Astro.props;
 // Les réseaux sociaux exigent des adresses complètes.
 const adresse = new URL(chemin(''), Astro.site).href;
 const imagePartage = new URL(chemin('medias/partage.jpg'), Astro.site).href;
@@ -25,7 +23,7 @@ const imagePartage = new URL(chemin('medias/partage.jpg'), Astro.site).href;
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="New Age Festival" />
     <meta property="og:title" content={title} />
-    <meta property="og:description" content={resume} />
+    <meta property="og:description" content={description} />
     <meta property="og:url" content={adresse} />
     <meta property="og:image" content={imagePartage} />
     <meta property="og:image:type" content="image/jpeg" />
