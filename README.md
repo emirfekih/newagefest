@@ -24,6 +24,12 @@ demandé à leur appareil de réduire les animations.
 Chaque envoi sur `main` publie le site sur GitHub Pages (`.github/workflows/publier.yml`) :
 https://emirfekih.github.io/newagefest/
 
+Chaque demande de modification (pull request) ouverte reçoit un aperçu, dont le lien est
+ajouté en commentaire : `https://emirfekih.github.io/newagefest/apercu/pr-<numéro>/`.
+L'aperçu suit la demande et disparaît quand elle est acceptée ou fermée. Ces liens sont
+publics, mais masqués aux moteurs de recherche. Le site public change seulement quand la
+demande est fusionnée dans `main`.
+
 Pour changer d'adresse, modifier `site` et `base` dans `astro.config.mjs`.
 Un autre hébergeur doit accepter les requêtes partielles (« Range ») sur les vidéos,
 sinon Safari et les iPhone risquent de ne pas les lire. Les fichiers statiques de Cloudflare ne
