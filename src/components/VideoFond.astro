@@ -2,6 +2,7 @@
 import { chemin, DOSSIER_VIDEOS } from '../lib/chemin';
 const portrait = '(orientation: portrait)';
 const telephonePaysage = '(orientation: landscape) and (max-height: 500px)';
+const animee = '(prefers-reduced-motion: no-preference)';
 ---
 
 <div class="fond" aria-hidden="true">
@@ -9,12 +10,13 @@ const telephonePaysage = '(orientation: landscape) and (max-height: 500px)';
     <source media={portrait} srcset={chemin('medias/attente-telephone.jpg')} />
     <img src={chemin('medias/attente-ordinateur.jpg')} alt="" fetchpriority="high" />
   </picture>
-  <!-- Pas d'attribut autoplay : le script lance la vidéo, sauf si le visiteur a
-       demandé moins d'animations. Dans ce cas, elle n'est pas téléchargée. -->
-  <video muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback tabindex="-1">
-    <source media={portrait} src={`${DOSSIER_VIDEOS}/video-telephone.mp4`} type="video/mp4" />
-    <source media={telephonePaysage} src={`${DOSSIER_VIDEOS}/video-telephone-paysage.mp4`} type="video/mp4" />
-    <source src={`${DOSSIER_VIDEOS}/video-ordinateur.mp4`} type="video/mp4" />
+  <!-- `autoplay` est nécessaire : sans lui, la lecture ne dépend que d'un seul essai
+       du script, qu'un téléphone peut refuser. Si le visiteur a demandé moins
+       d'animations, aucune source ne convient et rien n'est téléchargé. -->
+  <video autoplay muted loop playsinline disablepictureinpicture disableremoteplayback tabindex="-1">
+    <source media={`${animee} and ${portrait}`} src={`${DOSSIER_VIDEOS}/video-telephone.mp4`} type="video/mp4" />
+    <source media={`${animee} and ${telephonePaysage}`} src={`${DOSSIER_VIDEOS}/video-telephone-paysage.mp4`} type="video/mp4" />
+    <source media={animee} src={`${DOSSIER_VIDEOS}/video-ordinateur.mp4`} type="video/mp4" />
   </video>
 </div>
 
@@ -34,7 +36,9 @@ const telephonePaysage = '(orientation: landscape) and (max-height: 500px)';
   };
 
   // La vidéo ne recouvre l'image d'attente qu'une fois réellement lancée.
-  video.addEventListener('playing', () => video.classList.add('lancee'));
+  const montrer = () => video.classList.add('lancee');
+  video.addEventListener('playing', montrer);
+  if (!video.paused && video.readyState > 2) montrer();
 
   // Après un refus, un geste du visiteur autorise la lecture.
   for (const geste of ['touchend', 'click', 'keydown']) {
@@ -43,12 +47,13 @@ const telephonePaysage = '(orientation: landscape) and (max-height: 500px)';
   document.addEventListener('visibilitychange', () => {
     if (!document.hidden && video.paused) lire();
   });
+  // Retour sur la page avec le bouton « précédent » du navigateur.
+  addEventListener('pageshow', () => video.paused && lire());
 
   // Le navigateur ne rechoisit pas la source seul quand le téléphone pivote.
-  // Avec les animations réduites, `load()` téléchargerait la vidéo pour rien.
   const relancer = () => {
     video.classList.remove('lancee');
-    if (!animationsReduites.matches) video.load();
+    video.load();
     lire();
   };
   portrait.addEventListener('change', relancer);
