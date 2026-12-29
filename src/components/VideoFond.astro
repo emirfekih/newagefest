@@ -1,6 +1,7 @@
 ---
 import { chemin, DOSSIER_VIDEOS } from '../lib/chemin';
 const portrait = '(orientation: portrait)';
+const telephonePaysage = '(orientation: landscape) and (max-height: 500px)';
 ---
 
 <div class="fond" aria-hidden="true">
@@ -8,8 +9,11 @@ const portrait = '(orientation: portrait)';
     <source media={portrait} srcset={chemin('medias/attente-telephone.jpg')} />
     <img src={chemin('medias/attente-ordinateur.jpg')} alt="" fetchpriority="high" />
   </picture>
-  <video autoplay muted loop playsinline disablepictureinpicture disableremoteplayback tabindex="-1">
+  <!-- Pas d'attribut autoplay : le script lance la vidéo, sauf si le visiteur a
+       demandé moins d'animations. Dans ce cas, elle n'est pas téléchargée. -->
+  <video muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback tabindex="-1">
     <source media={portrait} src={`${DOSSIER_VIDEOS}/video-telephone.mp4`} type="video/mp4" />
+    <source media={telephonePaysage} src={`${DOSSIER_VIDEOS}/video-telephone-paysage.mp4`} type="video/mp4" />
     <source src={`${DOSSIER_VIDEOS}/video-ordinateur.mp4`} type="video/mp4" />
   </video>
 </div>
@@ -21,7 +25,6 @@ const portrait = '(orientation: portrait)';
 
   const lire = () => {
     if (animationsReduites.matches) {
-      video.autoplay = false;
       video.pause();
       return;
     }
@@ -31,9 +34,7 @@ const portrait = '(orientation: portrait)';
   };
 
   // La vidéo ne recouvre l'image d'attente qu'une fois réellement lancée.
-  const montrer = () => video.classList.add('lancee');
-  video.addEventListener('playing', montrer);
-  if (!video.paused && video.readyState > 2) montrer();
+  video.addEventListener('playing', () => video.classList.add('lancee'));
 
   // Après un refus, un geste du visiteur autorise la lecture.
   for (const geste of ['touchend', 'click', 'keydown']) {
@@ -44,12 +45,14 @@ const portrait = '(orientation: portrait)';
   });
 
   // Le navigateur ne rechoisit pas la source seul quand le téléphone pivote.
-  portrait.addEventListener('change', () => {
+  // Avec les animations réduites, `load()` téléchargerait la vidéo pour rien.
+  const relancer = () => {
     video.classList.remove('lancee');
-    video.load();
+    if (!animationsReduites.matches) video.load();
     lire();
-  });
-  animationsReduites.addEventListener('change', lire);
+  };
+  portrait.addEventListener('change', relancer);
+  animationsReduites.addEventListener('change', relancer);
 
   lire();
 </script>
