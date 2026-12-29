@@ -7,5 +7,7 @@
   "assets": { "directory": "./dist" },
   // Adresse d'essai en workers.dev, et un aperçu par demande de modification.
   "workers_dev": true,
-  "preview_urls": true
+  "preview_urls": true,
+  // Vide, mais obligatoire : sans ce bloc, Cloudflare refuse de créer les aperçus.
+  "previews": {}
 }
