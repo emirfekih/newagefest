@@ -4,16 +4,16 @@ Site vitrine du festival, construit avec [Astro](https://astro.build).
 
 ```sh
 npm install
-npm run dev      # site local sur http://localhost:4321/newagefest
+npm run dev      # site local sur http://localhost:4321
 npm run build    # site final dans dist/
 ```
 
 - `src/pages/index.astro` : la page d'accueil
 - `src/components/VideoFond.astro` : la vidéo plein écran et sa lecture automatique
 - `src/components/CarteDates.astro` : la carte des dates, que le visiteur peut déplacer
-- `public/medias/` : vidéos, images d'attente et logo ; `partage.jpg` est l'image affichée quand on partage le lien
+- `public/medias/` : images d'attente et logo ; `partage.jpg` est l'image affichée quand on partage le lien
 - `src/lib/chemin.ts` : adresse des vidéos (`DOSSIER_VIDEOS`)
-- `astro.config.mjs` : adresse du site, selon l'endroit où il est construit
+- `astro.config.mjs` : adresse du site
 - `wrangler.jsonc` : réglages Cloudflare
 
 La vidéo est muette, ce qui permet son lancement automatique dans Chrome et Safari.
@@ -26,22 +26,20 @@ horizontale (`video-telephone-paysage.mp4`) ; les ordinateurs, `video-ordinateur
 
 ## Mise en ligne
 
-Le site est en cours de déménagement vers Cloudflare. Le même code produit deux versions :
+Site officiel : https://newagefest.com/
 
-| | Démo | Site officiel |
-| --- | --- | --- |
-| Adresse | https://emirfekih.github.io/newagefest/ | https://newagefest.com/ |
-| Publiée par | GitHub (`.github/workflows/publier.yml`) | Cloudflare (Workers) |
-| Vidéos | `public/medias/` | Cloudflare R2, https://media.newagefest.com/ |
+Chaque envoi sur `main` est construit et publié par Cloudflare (Workers), selon
+`wrangler.jsonc`. Le nom de domaine se règle dans le tableau de bord Cloudflare.
 
-Chaque envoi sur `main` publie le site. Pour construire la version officielle sur son
-ordinateur : `WORKERS_CI=1 npm run build`.
+Chaque demande de modification (pull request) reçoit un aperçu, dont le lien est ajouté
+en commentaire par Cloudflare. Ces liens sont publics, mais masqués aux moteurs de recherche.
 
-Changer une vidéo demande donc de remplacer le fichier dans `public/medias/` **et** dans
-le bucket R2, sous le même nom. Les vidéos sont sur R2 parce que Safari et les iPhone ont
-besoin des requêtes partielles (« Range »), que R2 accepte.
+## Vidéos
 
-Chaque demande de modification (pull request) ouverte reçoit un aperçu, dont le lien est
-ajouté en commentaire : `https://emirfekih.github.io/newagefest/apercu/pr-<numéro>/`.
-L'aperçu suit la demande et disparaît quand elle est acceptée ou fermée. Ces liens sont
-publics, mais masqués aux moteurs de recherche.
+Les vidéos ne sont pas dans ce dépôt : elles sont dans un bucket Cloudflare R2, relié à
+https://media.newagefest.com/. Safari et les iPhone ont besoin des requêtes partielles
+(« Range »), que R2 accepte.
+
+Pour changer une vidéo, l'envoyer dans le bucket sous un nouveau nom, puis mettre ce nom
+dans `src/components/VideoFond.astro`. Sous le même nom, l'ancienne vidéo peut rester
+affichée quelques heures chez les visiteurs.
