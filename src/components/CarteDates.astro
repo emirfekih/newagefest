@@ -22,10 +22,11 @@ import { chemin } from '../lib/chemin';
   // Décalage par rapport à la position de départ, sans jamais sortir de l'écran.
   const placer = (nx: number, ny: number) => {
     const parent = carte.offsetParent as HTMLElement;
-    const maxX = Math.max(0, (parent.clientWidth - carte.offsetWidth) / 2);
+    const gauche = carte.offsetLeft - carte.offsetWidth / 2;
+    const droite = parent.clientWidth - carte.offsetLeft - carte.offsetWidth / 2;
     const haut = carte.offsetTop - carte.offsetHeight / 2;
     const bas = parent.clientHeight - carte.offsetTop - carte.offsetHeight / 2;
-    x = Math.min(maxX, Math.max(-maxX, nx));
+    x = Math.min(Math.max(0, droite), Math.max(Math.min(0, -gauche), nx));
     y = Math.min(Math.max(0, bas), Math.max(Math.min(0, -haut), ny));
     carte.style.setProperty('--x', `${x}px`);
     carte.style.setProperty('--y', `${y}px`);
@@ -104,6 +105,13 @@ import { chemin } from '../lib/chemin';
   .carte:focus-visible {
     outline: 3px solid #fff;
     outline-offset: 6px;
+  }
+  /* Téléphone à l'horizontale : plus bas, pour laisser voir le logo et le soleil. */
+  @media (orientation: landscape) and (max-height: 500px) and (pointer: coarse) {
+    .carte {
+      top: 61.6%;
+      left: 50.7%;
+    }
   }
   @media (prefers-reduced-motion: reduce) {
     .carte img {
