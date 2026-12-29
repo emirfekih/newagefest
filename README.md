@@ -12,7 +12,9 @@ npm run build    # site final dans dist/
 - `src/components/VideoFond.astro` : la vidéo plein écran et sa lecture automatique
 - `src/components/CarteDates.astro` : la carte des dates, que le visiteur peut déplacer
 - `public/medias/` : vidéos, images d'attente et logo ; `partage.jpg` est l'image affichée quand on partage le lien
-- `src/lib/chemin.ts` : adresse des vidéos (`DOSSIER_VIDEOS`), à changer pour les héberger ailleurs
+- `src/lib/chemin.ts` : adresse des vidéos (`DOSSIER_VIDEOS`)
+- `astro.config.mjs` : adresse du site, selon l'endroit où il est construit
+- `wrangler.jsonc` : réglages Cloudflare
 
 La vidéo est muette, ce qui permet son lancement automatique dans Chrome et Safari.
 Si le navigateur la bloque, l'image d'attente reste affichée et la lecture démarre
@@ -24,16 +26,22 @@ horizontale (`video-telephone-paysage.mp4`) ; les ordinateurs, `video-ordinateur
 
 ## Mise en ligne
 
-Chaque envoi sur `main` publie le site sur GitHub Pages (`.github/workflows/publier.yml`) :
-https://emirfekih.github.io/newagefest/
+Le site est en cours de déménagement vers Cloudflare. Le même code produit deux versions :
+
+| | Démo | Site officiel |
+| --- | --- | --- |
+| Adresse | https://emirfekih.github.io/newagefest/ | https://newagefest.com/ |
+| Publiée par | GitHub (`.github/workflows/publier.yml`) | Cloudflare (Workers) |
+| Vidéos | `public/medias/` | Cloudflare R2, https://media.newagefest.com/ |
+
+Chaque envoi sur `main` publie le site. Pour construire la version officielle sur son
+ordinateur : `WORKERS_CI=1 npm run build`.
+
+Changer une vidéo demande donc de remplacer le fichier dans `public/medias/` **et** dans
+le bucket R2, sous le même nom. Les vidéos sont sur R2 parce que Safari et les iPhone ont
+besoin des requêtes partielles (« Range »), que R2 accepte.
 
 Chaque demande de modification (pull request) ouverte reçoit un aperçu, dont le lien est
 ajouté en commentaire : `https://emirfekih.github.io/newagefest/apercu/pr-<numéro>/`.
 L'aperçu suit la demande et disparaît quand elle est acceptée ou fermée. Ces liens sont
-publics, mais masqués aux moteurs de recherche. Le site public change seulement quand la
-demande est fusionnée dans `main`.
-
-Pour changer d'adresse, modifier `site` et `base` dans `astro.config.mjs`.
-Un autre hébergeur doit accepter les requêtes partielles (« Range ») sur les vidéos,
-sinon Safari et les iPhone risquent de ne pas les lire. Les fichiers statiques de Cloudflare ne
-semblent pas les gérer sans code supplémentaire.
+publics, mais masqués aux moteurs de recherche.

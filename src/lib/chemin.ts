@@ -2,5 +2,8 @@
 export const chemin = (fichier: string) =>
   `${import.meta.env.BASE_URL.replace(/\/$/, '')}/${fichier}`;
 
-/** Dossier des vidéos. Pour les héberger ailleurs, mettre ici l'adresse complète (https://…). */
-export const DOSSIER_VIDEOS = chemin('medias');
+/** Dossier des vidéos : Cloudflare R2 pour newagefest.com, `public/medias/` pour la démo. */
+export const DOSSIER_VIDEOS =
+  import.meta.env.SITE === 'https://newagefest.com'
+    ? 'https://media.newagefest.com'
+    : chemin('medias');

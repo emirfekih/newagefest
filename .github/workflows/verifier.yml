@@ -24,3 +24,8 @@ jobs:
           cache: npm
       - if: github.event.action != 'closed'
         run: npm ci && npm run build
+      # La même modification, construite comme sur Cloudflare (rien n'est publié).
+      - if: github.event.action != 'closed'
+        run: npm run build && npx wrangler deploy --dry-run
+        env:
+          WORKERS_CI: '1'

@@ -1,8 +1,11 @@
 import { defineConfig } from 'astro/config';
 
-// Adresse de la démo sur GitHub Pages. Pour un autre hébergeur ou un nom de
-// domaine : mettre la nouvelle adresse dans `site` et '/' dans `base`.
-export default defineConfig({
-  site: 'https://emirfekih.github.io',
-  base: '/newagefest',
-});
+// Cloudflare définit WORKERS_CI pendant ses constructions : le site y prend sa
+// vraie adresse. Partout ailleurs, c'est la démo sur GitHub Pages.
+const surCloudflare = process.env.WORKERS_CI === '1';
+
+export default defineConfig(
+  surCloudflare
+    ? { site: 'https://newagefest.com', base: '/' }
+    : { site: 'https://emirfekih.github.io', base: '/newagefest' },
+);
