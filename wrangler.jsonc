@@ -1,0 +1,11 @@
+// Réglages Cloudflare : publie le dossier dist/ tel quel, sans code serveur.
+// Le nom de domaine s'ajoute dans le tableau de bord ; une publication ne l'efface pas.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "newagefest",
+  "compatibility_date": "2026-12-22",
+  "assets": { "directory": "./dist" },
+  // Adresse d'essai en workers.dev, et un aperçu par demande de modification.
+  "workers_dev": true,
+  "preview_urls": true
+}
