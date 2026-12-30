@@ -26,7 +26,7 @@ horizontale (`video-telephone-paysage.mp4`) ; les ordinateurs, `video-ordinateur
 
 ## Mise en ligne
 
-Site officiel : https://newagefest.com/
+Site officiel : https://newagefestival.com/
 
 Chaque envoi sur `main` est construit et publié par Cloudflare (Workers), selon
 `wrangler.jsonc`. Le nom de domaine se règle dans le tableau de bord Cloudflare.
@@ -37,7 +37,7 @@ en commentaire par Cloudflare. Ces liens sont publics, mais masqués aux moteurs
 ## Vidéos
 
 Les vidéos ne sont pas dans ce dépôt : elles sont dans un bucket Cloudflare R2, relié à
-https://media.newagefest.com/. Safari et les iPhone ont besoin des requêtes partielles
+https://media.newagefestival.com/. Safari et les iPhone ont besoin des requêtes partielles
 (« Range »), que R2 accepte.
 
 Pour changer une vidéo, l'envoyer dans le bucket sous un nouveau nom, puis mettre ce nom
